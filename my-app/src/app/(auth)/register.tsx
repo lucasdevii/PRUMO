@@ -1,33 +1,138 @@
-import { View, Text, StyleSheet } from "react-native";
+
+import {
+  View,
+  Text,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+
+import RegisterForm from "@/components/auth/RegisterForm";
 import { theme } from "@/constants/theme";
 
-export default function RegisterScreen() {
+export default function LoginScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Criar conta</Text>
-      <Text style={styles.subtitle}>
-        Em breve você poderá criar sua conta no PRUMO.
-      </Text>
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <KeyboardAvoidingView
+        style={styles.keyboard}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.container}>
+            <View style={styles.logoContainer}>
+              <View style={styles.logo}>
+                <Ionicons name="fitness" size={30} color="#FFFFFF" />
+              </View>
+
+              <Text style={styles.logoText}>PRUMO</Text>
+            </View>
+
+            <View style={styles.heading}>
+              <Text style={styles.title}>
+                Bem-vindo!
+              </Text>
+
+              <Text style={styles.subtitle}>
+                Crie sua conta agora, e acompanhe sua evolução.
+              </Text>
+            </View>
+
+            <RegisterForm />
+
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>
+                SUA EVOLUÇÃO, NO SEU RITMO.
+              </Text>
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
     backgroundColor: theme.colors.background,
+  },
+
+  keyboard: {
+    flex: 1,
+  },
+
+  scroll: {
+    flexGrow: 1,
+    justifyContent: "center",
+    paddingHorizontal: 28,
+    paddingVertical: 36,
+  },
+
+  container: {
+    width: "100%",
+    maxWidth: 440,
+    alignSelf: "center",
+  },
+
+  logoContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 64,
+  },
+
+  logo: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: theme.colors.primary,
     justifyContent: "center",
     alignItems: "center",
-    padding: 24,
   },
+
+  logoText: {
+    color: theme.colors.text,
+    fontSize: 23,
+    fontWeight: "900",
+    letterSpacing: 2,
+  },
+
+  heading: {
+    gap: 14,
+    marginBottom: 36,
+  },
+
   title: {
     color: theme.colors.text,
-    fontSize: 28,
-    fontWeight: "bold",
+    fontSize: 38,
+    fontWeight: "800",
+    lineHeight: 46,
+    letterSpacing: -1,
   },
+
   subtitle: {
     color: theme.colors.textSecondary,
-    marginTop: 12,
-    textAlign: "center",
+    fontSize: 15,
+    lineHeight: 23,
+    maxWidth: 320,
+  },
+
+  footer: {
+    marginTop: 64,
+    alignItems: "center",
+  },
+
+  footerText: {
+    color: theme.colors.placeholder,
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 2,
   },
 });
