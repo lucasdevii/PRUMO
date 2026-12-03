@@ -10,8 +10,11 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
 import { theme } from "@/constants/theme";
+import { emailValidator } from "@/utils/authFunctions";
+import { createUser } from "@/services/user/authService";
+import { UserRegisterData } from "@/types/user/authTypes";
 
-export default function LoginForm() {
+export default function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -19,20 +22,30 @@ export default function LoginForm() {
 
   const [error, setError] = useState("");
 
-  async function handleLogin() {
+  async function handleRegister() {
     setError("");
+    console.log("asadasd")
 
     if (!email.trim() || !password) {
       setError("Preencha todos os campos.");
+      
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Informe um e-mail válido.");
+    const isValidEmail : boolean = emailValidator(email);
+
+    if(!isValidEmail) {
+      setError("Email inválido.");
+
       return;
+    } 
+
+    const user : UserRegisterData = {
+      email,
+      password
     }
     
-    setError("A autenticação ainda não foi configurada.");
+    createUser(user);
   }
 
   return (
@@ -70,7 +83,7 @@ export default function LoginForm() {
             autoCapitalize="none"
             value={password}
             onChangeText={setPassword}
-            onSubmitEditing={handleLogin}
+            onSubmitEditing={handleRegister}
           />
 
           <Pressable onPress={() => setShowPassword(!showPassword)}>
@@ -93,7 +106,7 @@ export default function LoginForm() {
 
       <Pressable
         style={styles.button}
-        onPress={handleLogin}
+        onPress={handleRegister}
         disabled={loading}
       >
         {loading ? (
