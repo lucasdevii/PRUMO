@@ -1,4 +1,5 @@
-import app from './main'
+import app from "./app.ts"
+import "dotenv/config";
 
 const PORT = process.env.PORT || 3000
 
