@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import authRouter from './routes/auth.routes.ts';
+import { errorHandler } from './errors/app.error.ts';
 
 const app = express();
 
@@ -19,5 +20,8 @@ app.get('/', (req, res) => {
 });
 
 app.use(authRouter);
+
+// ERROR HANDLER
+app.use(errorHandler);
 
 export default app;
