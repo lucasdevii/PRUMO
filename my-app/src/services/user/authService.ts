@@ -1,10 +1,10 @@
 import http from "../asyncWrapper"
-import { UserRegisterData } from "@/types/user/authTypes"
+import type { AuthResponse, UserAuthData } from "@/types/user/authTypes"
 
-export const createUser = (data: UserRegisterData) => {
-    return http('POST', '/register', data);
+export const createUser = (data: UserAuthData) => {
+    return http<AuthResponse>('POST', '/register', data);
 }
 
-export const login = (data: UserRegisterData) => {
-    return http('POST', '/login', data);
+export const login = (data: UserAuthData) => {
+    return http<AuthResponse>('POST', '/login', data);
 }

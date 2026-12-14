@@ -9,32 +9,49 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { theme } from "@/constants/theme";
+import { login } from "@/services/user/authService";
+import type { UserAuthData } from "@/types/user/authTypes";
+import { emailValidator } from "@/utils/authFunctions";
+import { getAuthErrorMessage } from "@/utils/authFunctions";
+import { saveAuthSession } from "@/utils/authStorage";
 
 export default function LoginForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState("");
-
   async function handleLogin() {
     setError("");
 
-    if (!email.trim() || !password) {
+    const userData: UserAuthData = { email, password }
+
+    if (!userData.email.trim() || !userData.password) {
       setError("Preencha todos os campos.");
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!emailValidator(userData.email)) {
       setError("Informe um e-mail válido.");
+      
       return;
     }
 
-    // TODO: Integrar com o backend Node.js.
-    setError("A autenticação ainda não foi configurada.");
+    setLoading(true);
+
+    try {
+      const response = await login(userData);
+      await saveAuthSession(response);
+      router.replace("/dashboard");
+    } catch (requestError) {
+      setError(getAuthErrorMessage(requestError));
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (

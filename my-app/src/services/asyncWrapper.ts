@@ -1,16 +1,11 @@
 import api from './api'
 
-export default async function http(method: string, url: string, data: unknown = null) {
-  try {
-    const response = await api.request({
-        method: method,
-        url: url,
-        data: data
-    })
+export default async function http<T>(method: string, url: string, data: unknown = null): Promise<T & { status: number }> {
+  const response = await api.request<T>({
+    method,
+    url,
+    data
+  });
 
-    return response.data
-
-  } catch (error) {
-    throw error
-  }
+  return { ...response.data, status: response.status };
 }

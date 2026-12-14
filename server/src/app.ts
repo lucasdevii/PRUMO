@@ -7,7 +7,11 @@ import { errorHandler } from './errors/app.error.ts';
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:8081",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true
+}));
 app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

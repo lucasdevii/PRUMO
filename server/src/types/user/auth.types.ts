@@ -3,13 +3,7 @@ export interface AuthData{
     password: string
 }
 
-export interface ErrorsCatch{
+export interface ErrorsAuthCatch{
     emailErrors: string[],
     passwordErrors: string[]
-}
-
-export interface AuthResponseHttp{
-    valid: boolean,
-    errors: ErrorsCatch,
-    message: string
 }

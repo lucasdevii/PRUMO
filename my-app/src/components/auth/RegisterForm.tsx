@@ -8,13 +8,15 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { theme } from "@/constants/theme";
-import { emailValidator } from "@/utils/authFunctions";
+import { emailValidator, getAuthErrorMessage } from "@/utils/authFunctions";
 import { createUser } from "@/services/user/authService";
-import { UserRegisterData } from "@/types/user/authTypes";
+import type { UserAuthData } from "@/types/user/authTypes";
+import { saveAuthSession } from "@/utils/authStorage";
 
 export default function RegisterForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -23,29 +25,41 @@ export default function RegisterForm() {
   const [error, setError] = useState("");
 
   async function handleRegister() {
-    setError("");
-    console.log("asadasd")
+    const userData : UserAuthData = {
+      email,
+      password
+    }
 
-    if (!email.trim() || !password) {
+    setError("");
+
+    if (!userData.email.trim() || !userData.password) {
       setError("Preencha todos os campos.");
-      
       return;
     }
 
-    const isValidEmail : boolean = emailValidator(email);
-
-    if(!isValidEmail) {
+    if(!emailValidator(userData.email)) {
       setError("Email inválido.");
 
       return;
     } 
 
-    const user : UserRegisterData = {
-      email,
-      password
+    setLoading(true);
+
+    try {
+      const response = await createUser(userData);
+      console.log(response.token);
+      
+      await saveAuthSession(response);
+
+      router.replace("/dashboard");
+
+    } catch (requestError) {
+      setError(getAuthErrorMessage(requestError));
+
+    } finally {
+      setLoading(false);
+
     }
-    
-    createUser(user);
   }
 
   return (
@@ -113,7 +127,7 @@ export default function RegisterForm() {
           <ActivityIndicator color="#FFFFFF" />
         ) : (
           <>
-            <Text style={styles.buttonText}>Entrar na minha conta</Text>
+            <Text style={styles.buttonText}>Criar minha conta</Text>
             <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
           </>
         )}

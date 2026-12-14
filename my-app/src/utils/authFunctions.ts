@@ -1,7 +1,25 @@
 export const emailValidator = (email: string) : boolean => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-        throw false;
+        return false;
     }
 
     return true;
+}
+
+export const getAuthErrorMessage = (error: unknown): string => {
+    if (typeof error === "object" && error !== null && "response" in error) {
+        const response = error.response;
+
+        if (typeof response === "object" && response !== null && "data" in response) {
+            const data = response.data;
+
+            if (typeof data === "object" && data !== null && "message" in data && typeof data.message === "string") {
+                return data.message;
+            }
+        }
+
+        return "Não foi possível conectar ao servidor.";
+    }
+
+    return error instanceof Error ? error.message : "Não foi possível concluir a autenticação.";
 }

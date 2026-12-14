@@ -1,5 +1,3 @@
-import type { AuthData, AuthResponseHttp, ErrorsCatch } from "../../types/user/auth.types.ts";
-
 export function emailValidator(email: string): string[] {
     const errors: string[] = [];
 
