@@ -1,5 +1,15 @@
 import { Redirect } from "expo-router";
 
 export default function Index() {
-  return <Redirect href="/login" />;
+  const isAuthenticated = false;
+
+  return (
+    <Redirect
+      href={
+        isAuthenticated
+          ? "/(app)/dashboard"
+          : "/(auth)/login"
+      }
+    />
+  );
 }
