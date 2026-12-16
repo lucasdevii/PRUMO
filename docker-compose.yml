@@ -1,0 +1,39 @@
+services:
+  server:
+    build:
+      context: ./server
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+    volumes:
+      - ./server:/app
+      - server-node-modules:/app/node_modules
+    command: npm run dev
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:8000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  my-app:
+    build:
+      context: ./my-app
+    ports:
+      - "8081:8081"
+    environment:
+      EXPO_PUBLIC_API_URL: "http://localhost:8000/"
+    volumes:
+      - ./my-app:/app
+      - my-app-node-modules:/app/node_modules
+    depends_on:
+      server:
+        condition: service_healthy
+    command: npx expo start --web --host lan --port 8081
+    restart: unless-stopped
+
+volumes:
+  server-node-modules:
+  my-app-node-modules:
