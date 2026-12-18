@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Link, useRouter } from "expo-router";
 import { theme } from "@/constants/theme";
 import { emailValidator, getAuthErrorMessage } from "@/utils/authFunctions";
-import { createUser } from "@/services/user/authService";
+import { createUser } from "@/services/user/auth/authService";
 import type { UserAuthData } from "@/types/user/authTypes";
 import { saveAuthSession } from "@/utils/authStorage";
 

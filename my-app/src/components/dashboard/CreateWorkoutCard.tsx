@@ -10,7 +10,7 @@ export default function CreateWorkoutCard({ onPress }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Criar novo treino"
+      accessibilityLabel="Criar nova atividade"
       onPress={onPress}
       style={({ pressed }) => [
         styles.container,
@@ -22,7 +22,7 @@ export default function CreateWorkoutCard({ onPress }: Props) {
       </View>
 
       <View style={styles.info}>
-        <Text style={styles.title}>Criar um treino</Text>
+        <Text style={styles.title}>Criar nova atividade</Text>
         <Text style={styles.description}>
           Adicione sua atividade de hoje
         </Text>
