@@ -4,12 +4,14 @@ import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/constants/theme";
 
 type Props = {
+  id: number;
   workoutName: string;
   description: string;
   duration: string;
 };
 
 export default function WorkoutCard({
+  id,
   workoutName,
   description,
   duration,

@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import {
   View,
   Text,
@@ -13,10 +13,21 @@ import CalendarCard from "@/components/dashboard/CalendarCard";
 import WorkoutCard from "@/components/dashboard/WorkoutCard";
 import CaloriesCard from "@/components/dashboard/CaloriesCard";
 import MealCard from "@/components/dashboard/MealCard";
+import CreateWorkoutCard from "@/components/dashboard/CreateWorkoutCard";
+import CreateWorkoutModal from "@/components/dashboard/CreateWorkoutModal";
 
 import { theme } from "@/constants/theme";
 
+import { Activity } from "@/types/activityTypes";
+
 export default function DashboardScreen() {
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [isWorkoutModalVisible, setIsWorkoutModalVisible] = useState(false);
+
+  function createWorkout(activity: Activity) {
+    setActivities((currentActivities) => [activity, ...currentActivities]);
+  }
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView
@@ -37,16 +48,28 @@ export default function DashboardScreen() {
           <View style={styles.section}>
             <CalendarCard />
           </View>
+          
 
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Atividade</Text>
+            <View style={styles.section}>
 
-            <WorkoutCard
-              workoutName="Treino de superiores"
-              description="Peito, ombros e tríceps"
-              duration="60 min"
-            />
-          </View>
+              <Text style={styles.sectionTitle}>Atividade</Text>
+
+              {activities.length === 0 ? (
+                <CreateWorkoutCard
+                  onPress={() => setIsWorkoutModalVisible(true)}
+                />
+              ) : activities.map((activity: Activity) => {
+                return(
+                  <WorkoutCard
+                    key={activity.id}
+                    id={activity.id}
+                    workoutName={activity.workoutName}
+                    description={activity.description}
+                    duration={activity.duration}
+                  />
+                )
+              })}
+            </View>
 
           <View style={styles.section}>
             <CaloriesCard />
@@ -87,6 +110,12 @@ export default function DashboardScreen() {
           </Text>
         </View>
       </ScrollView>
+
+      <CreateWorkoutModal
+        visible={isWorkoutModalVisible}
+        onClose={() => setIsWorkoutModalVisible(false)}
+        onCreate={createWorkout}
+      />
     </SafeAreaView>
   );
 }
