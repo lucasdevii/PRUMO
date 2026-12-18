@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRouter } from "expo-router";
 import {
   View,
   Text,
@@ -15,12 +16,14 @@ import CaloriesCard from "@/components/dashboard/CaloriesCard";
 import MealCard from "@/components/dashboard/MealCard";
 import CreateWorkoutCard from "@/components/dashboard/CreateWorkoutCard";
 import CreateWorkoutModal from "@/components/dashboard/CreateWorkoutModal";
+import WorkoutPlanCard from "@/components/dashboard/WorkoutPlanCard";
 
 import { theme } from "@/constants/theme";
 
-import { Activity } from "@/types/activityTypes";
+import type { Activity } from "@/types/activityTypes";
 
 export default function DashboardScreen() {
+  const router = useRouter();
   const [activities, setActivities] = useState<Activity[]>([]);
   const [isWorkoutModalVisible, setIsWorkoutModalVisible] = useState(false);
 
@@ -58,18 +61,31 @@ export default function DashboardScreen() {
                 <CreateWorkoutCard
                   onPress={() => setIsWorkoutModalVisible(true)}
                 />
-              ) : activities.map((activity: Activity) => {
-                return(
-                  <WorkoutCard
-                    key={activity.id}
-                    id={activity.id}
-                    workoutName={activity.workoutName}
-                    description={activity.description}
-                    duration={activity.duration}
+              ) : (
+                <View style={styles.activitiesList}>
+                  {activities.map((activity: Activity) => (
+                    <WorkoutCard
+                      key={activity.id}
+                      id={activity.id}
+                      workoutName={activity.workoutName}
+                      description={activity.description}
+                      duration={activity.duration}
+                    />
+                  ))}
+                  <CreateWorkoutCard
+                    onPress={() => setIsWorkoutModalVisible(true)}
                   />
-                )
-              })}
+                </View>
+              )}
             </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Plano de treino</Text>
+            <WorkoutPlanCard
+              workoutWeek={{}}
+              onPress={() => router.push("/workouts")}
+            />
+          </View>
 
           <View style={styles.section}>
             <CaloriesCard />
@@ -116,6 +132,7 @@ export default function DashboardScreen() {
         onClose={() => setIsWorkoutModalVisible(false)}
         onCreate={createWorkout}
       />
+
     </SafeAreaView>
   );
 }
@@ -162,6 +179,9 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "800",
     marginBottom: 14,
+  },
+  activitiesList: {
+    gap: 10,
   },
   mealsHeader: {
     flexDirection: "row",
